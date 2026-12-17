@@ -112,13 +112,6 @@ Implement the following endpoints.
 
 **GET** `/health`
 
-Expected response:
-
-```json
-{
-  "status": "ok"
-}
-```
 
 #### 2. Get Performance Report
 
@@ -126,30 +119,6 @@ Expected response:
 
 Returns performance metrics for all endpoints.
 
-Expected response:
-
-```json
-{
-  "/login": {
-    "total_requests": 3,
-    "successful": 2,
-    "failed": 1,
-    "average_response_time": 206.67
-  },
-  "/payment": {
-    "total_requests": 4,
-    "successful": 1,
-    "failed": 3,
-    "average_response_time": 800.0
-  },
-  "/users": {
-    "total_requests": 1,
-    "successful": 1,
-    "failed": 0,
-    "average_response_time": 150.0
-  }
-}
-```
 
 #### 3. Get Report for a Specific Endpoint
 
@@ -157,20 +126,6 @@ Expected response:
 
 Example: `GET /report/login`
 
-Expected response:
-
-```json
-{
-  "/login": {
-    "total_requests": 3,
-    "successful": 2,
-    "failed": 1,
-    "average_response_time": 206.67
-  }
-}
-```
-
-If the endpoint does not exist, return HTTP `404 Not Found`.
 
 #### 4. Analyze Custom Request Logs
 
@@ -199,19 +154,6 @@ Example request:
 ]
 ```
 
-Expected response:
-
-```json
-{
-  "/login": {
-    "total_requests": 2,
-    "successful": 1,
-    "failed": 1,
-    "average_response_time": 210.0
-  }
-}
-```
-
 ---
 
 ## 4. Validation and Error Handling
@@ -224,115 +166,3 @@ Handle the following scenarios:
 - Requests for endpoints that do not exist.
 - Missing or invalid JSON files.
 
-Return appropriate HTTP status codes and meaningful error messages.
-
-- Invalid request data: HTTP `422 Unprocessable Entity`.
-- Missing endpoint: HTTP `404 Not Found`.
-
----
-
-## 5. Technical Requirements
-
-Use the following technologies:
-
-- **Language:** C#
-- **Framework:** ASP.NET Core Web API
-- **Data Format:** JSON
-- **API Documentation:** Swagger / OpenAPI
-
-Follow good coding practices:
-
-- Use appropriate models and DTOs.
-- Keep business logic separate from controllers.
-- Use dependency injection.
-- Implement proper exception handling.
-- Write readable, maintainable, and reusable code.
-
-Suggested project structure:
-
-```text
-ApiPerformanceAnalyzer/
-├── Controllers/
-│   └── ReportController.cs
-├── Models/
-│   ├── RequestLog.cs
-│   └── PerformanceReport.cs
-├── Services/
-│   ├── IPerformanceAnalyzer.cs
-│   └── PerformanceAnalyzer.cs
-├── Data/
-│   └── request_logs.json
-├── Program.cs
-├── appsettings.json
-└── README.md
-```
-
-You may modify the project structure if you maintain a clean separation of responsibilities.
-
----
-
-## 6. Expected Deliverables
-
-Submit a working .NET project containing:
-
-1. ASP.NET Core Web API implementation.
-2. All four API endpoints.
-3. JSON-based request log processing.
-4. Performance analysis logic.
-5. Appropriate validation and error handling.
-6. Sample JSON input file.
-7. README with setup and execution instructions.
-8. Unit tests for the core business logic.
-
-The application should run locally and all endpoints should be testable using Swagger or Postman.
-
----
-
-## 7. Evaluation Criteria
-
-| Area | What We Evaluate |
-|---|---|
-| Problem Understanding | Understanding of the requirements and expected output |
-| C# Fundamentals | Use of classes, collections, LINQ, and language features |
-| ASP.NET Core | Controller design, routing, dependency injection, and API implementation |
-| Business Logic | Correct grouping and calculation of metrics |
-| API Design | REST conventions and appropriate HTTP status codes |
-| Error Handling | Validation and handling of unexpected scenarios |
-| Code Quality | Clean architecture, readability, and maintainability |
-| Testing | Ability to validate the implementation |
-
----
-
-## 8. Bonus (Optional)
-
-If time permits, consider implementing one or more of the following:
-
-- Add filtering by customer ID.
-- Add an endpoint to identify the slowest API endpoint.
-- Add unit tests for invalid and edge-case inputs.
-- Support uploading a JSON file instead of relying only on a local file.
-
----
-
-## 9. Suggested Time Allocation
-
-| Activity | Duration |
-|---|---:|
-| Understand the problem and discuss the approach | 5 minutes |
-| Implement the core business logic | 15 minutes |
-| Implement API endpoints | 15 minutes |
-| Test and debug | 10 minutes |
-| Discussion and technical questions | 15 minutes |
-| **Total** | **60 minutes** |
-
-Focus on completing the core requirements first. Bonus features are optional and should only be attempted if time permits.
-
----
-
-## 10. Reference
-
-The assignment is based on the functionality of the following Python project:
-
-[API Performance Analyzer – Python Reference](https://github.com/kudrettaya/api_performance_analyser)
-
-The objective is to recreate the same functionality using **C# and ASP.NET Core Web API**. You are not expected to convert the Python code line by line; implement equivalent functionality using appropriate .NET practices.
